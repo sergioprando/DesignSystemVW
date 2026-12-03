@@ -1,0 +1,11 @@
+Coloque aqui os arquivos das fontes da marca (se você tiver licença):
+
+  VWHead-Light.woff2    (peso 300)
+  VWHead-Bold.woff2     (peso 700)
+  VWText-Light.woff2    (peso 300)
+  VWText-Regular.woff2  (peso 400)
+  VWText-Bold.woff2     (peso 700)
+
+Os nomes precisam ser exatamente esses (src/styles/fonts.css aponta para eles).
+Enquanto os arquivos não estiverem aqui, a documentação usa a fonte substituta
+(Inter) e mostra um aviso na página de Tipografia.

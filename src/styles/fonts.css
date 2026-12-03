@@ -1,0 +1,44 @@
+/*
+  Fontes da marca — VWHead (títulos) e VWText (corpo).
+
+  São fontes proprietárias da Volkswagen e NÃO vêm com este projeto.
+  Coloque os arquivos .woff2 em public/fonts/ (ver LEIA-ME.txt lá dentro).
+  `local()` vem primeiro: se a fonte estiver instalada no computador, ela é
+  usada sem precisar de arquivo. Sem nenhuma das duas, o navegador cai na
+  fonte substituta definida em --vwp-font-family-* (Inter).
+
+  Só os pesos que o portal realmente carrega: 300 e 700 (VWHead) e
+  300, 400 e 700 (VWText). Os pesos 500 e 600 que aparecem no CSS do portal
+  não têm arquivo — o navegador os simula — e ficam fora do sistema.
+*/
+
+@font-face {
+  font-family: 'VWHead';
+  font-weight: 300;
+  font-display: swap;
+  src: local('VW Head Light'), local('VWHead-Light'), url('/fonts/VWHead-Light.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'VWHead';
+  font-weight: 700;
+  font-display: swap;
+  src: local('VW Head Bold'), local('VWHead-Bold'), url('/fonts/VWHead-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'VWText';
+  font-weight: 300;
+  font-display: swap;
+  src: local('VW Text Light'), local('VWText-Light'), url('/fonts/VWText-Light.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'VWText';
+  font-weight: 400;
+  font-display: swap;
+  src: local('VW Text'), local('VWText-Regular'), url('/fonts/VWText-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'VWText';
+  font-weight: 700;
+  font-display: swap;
+  src: local('VW Text Bold'), local('VWText-Bold'), url('/fonts/VWText-Bold.woff2') format('woff2');
+}

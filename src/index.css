@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import './styles/fonts.css';
+@import './styles/tokens.css';
+
+/*
+  Tailwind é usado aqui apenas para layout (flex, grid, espaçamento utilitário).
+  Cor, tipografia, raio e sombra vêm SEMPRE dos tokens via var(--vwp-*), para
+  que exista um único conjunto de nomes no sistema.
+*/
+
+@theme {
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--vwp-font-family-text);
+    background-color: var(--vwp-color-surface-default);
+    color: var(--vwp-color-text-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vwp-color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .vwp-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  }
+  .font-head {
+    font-family: var(--vwp-font-family-head);
+  }
+}

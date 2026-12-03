@@ -1,0 +1,161 @@
+/*
+  VW Pilot Design System — tokens
+  Fonte: "VW Pilot — Inventário de fundamentos visuais" (03/12/2026), leitura dos
+  estilos computados de 6 telas do portal a 1536 px.
+
+  Estrutura:
+    1. Primitivos  — valores crus, com nome neutro (cor, escala numérica)
+    2. Semânticos  — papel de uso; apontam para um primitivo
+    3. Componente  — entram a partir da fase 3 (átomos), quando houver estados
+
+  Regra: componentes consomem APENAS a camada semântica.
+  Um único tema (claro): o portal não tem modo escuro.
+
+  Origem de cada valor (também mostrada na documentação):
+    [medido]       lido do portal como está
+    [consolidado]  escolhido entre valores quase iguais encontrados no portal
+    [proposto]     não existe no portal; definido para o sistema
+*/
+
+:root {
+  /* ═══ 1. PRIMITIVOS ═══════════════════════════════════════════════ */
+
+  /* Azul VW */
+  --vwp-blue-950: #000e26; /* [medido] títulos e números do dashboard */
+  --vwp-blue-900: #001e50; /* [consolidado] marca; absorve #001C48 */
+  --vwp-blue-700: #00437a; /* [medido] início do gradiente do menu */
+  --vwp-blue-600: #0040c5; /* [consolidado] interação; absorve #007BFF */
+  --vwp-blue-100: #e8eefb; /* [proposto] fundo de feedback informativo */
+
+  /* Ciano (dados) */
+  --vwp-cyan-400: #56ccf2; /* [consolidado] absorve #4CC7F4 */
+
+  /* Cinza azulado */
+  --vwp-grey-700: #3c484d; /* [medido] */
+  --vwp-grey-500: #6a767d; /* [medido] */
+  --vwp-grey-400: #96a3a8; /* [medido] */
+  --vwp-grey-300: #c2cacf; /* [consolidado] absorve #DDD6D6 */
+  --vwp-grey-200: #dfe4e8; /* [consolidado] absorve #E3E5E4 */
+  --vwp-grey-100: #f3f4f5; /* [medido] */
+
+  --vwp-white: #ffffff;
+  --vwp-black: #000000; /* [medido] só para referência; não usar em texto */
+
+  /* Feedback — o portal não tem nenhuma cor de feedback */
+  --vwp-green-700: #0b7a3b; /* [proposto] */
+  --vwp-green-100: #e7f4ec; /* [proposto] */
+  --vwp-orange-700: #a14e00; /* [proposto] */
+  --vwp-orange-100: #fff4e5; /* [proposto] */
+  --vwp-red-700: #c8102e; /* [proposto] */
+  --vwp-red-100: #fcebee; /* [proposto] */
+
+  /* Espaçamento — base 4 px */
+  --vwp-space-0: 0px;
+  --vwp-space-1: 4px;
+  --vwp-space-2: 8px;
+  --vwp-space-3: 12px;
+  --vwp-space-4: 16px;
+  --vwp-space-6: 24px;
+  --vwp-space-8: 32px;
+  --vwp-space-10: 40px;
+  --vwp-space-16: 64px;
+  --vwp-space-30: 120px;
+
+  /* Raio */
+  --vwp-radius-none: 0px;
+  --vwp-radius-xs: 2px;
+  --vwp-radius-sm: 4px;
+  --vwp-radius-md: 8px;
+  --vwp-radius-lg: 12px;
+  --vwp-radius-full: 9999px;
+
+  /* Espessura de borda */
+  --vwp-border-width-thin: 1px;
+  --vwp-border-width-indicator: 2px; /* [consolidado] sublinhado da aba ativa: 1,6 px a 125% de zoom */
+
+  /* Tipografia — famílias */
+  --vwp-font-family-head: 'VWHead', 'Inter', 'Helvetica Neue', sans-serif;
+  --vwp-font-family-text: 'VWText', 'Inter', 'Helvetica Neue', sans-serif;
+  --vwp-font-weight-light: 300;
+  --vwp-font-weight-regular: 400;
+  --vwp-font-weight-bold: 700;
+
+  /* ═══ 2. SEMÂNTICOS ═══════════════════════════════════════════════ */
+
+  /* Marca */
+  --vwp-color-brand-primary: var(--vwp-blue-900);
+  --vwp-color-brand-gradient: radial-gradient(circle at 0% 0%, var(--vwp-blue-700) 0%, var(--vwp-blue-900) 70%);
+
+  /* Texto */
+  --vwp-color-text-primary: var(--vwp-blue-950);
+  --vwp-color-text-body: var(--vwp-blue-950); /* decisão: substitui o #000000 de hoje */
+  --vwp-color-text-strong-muted: var(--vwp-grey-700);
+  --vwp-color-text-secondary: var(--vwp-grey-500);
+  --vwp-color-text-disabled: var(--vwp-grey-400);
+  --vwp-color-text-link: var(--vwp-blue-900);
+  --vwp-color-text-inverse: var(--vwp-white);
+
+  /* Interação */
+  --vwp-color-interactive-default: var(--vwp-blue-600);
+  --vwp-color-interactive-brand: var(--vwp-blue-900);
+  --vwp-color-focus-ring: var(--vwp-blue-600); /* [proposto] foco não foi medido */
+
+  /* Superfície */
+  --vwp-color-surface-default: var(--vwp-white);
+  --vwp-color-surface-muted: var(--vwp-grey-100);
+  --vwp-color-surface-subtle: var(--vwp-grey-200);
+  --vwp-color-surface-disabled: var(--vwp-grey-300);
+  --vwp-color-surface-brand: var(--vwp-blue-900);
+
+  /* Borda */
+  --vwp-color-border-default: var(--vwp-grey-300);
+  --vwp-color-border-subtle: var(--vwp-grey-200);
+  --vwp-color-border-strong: var(--vwp-blue-900);
+
+  /* Feedback [proposto] */
+  --vwp-color-feedback-success-text: var(--vwp-green-700);
+  --vwp-color-feedback-success-surface: var(--vwp-green-100);
+  --vwp-color-feedback-warning-text: var(--vwp-orange-700);
+  --vwp-color-feedback-warning-surface: var(--vwp-orange-100);
+  --vwp-color-feedback-error-text: var(--vwp-red-700);
+  --vwp-color-feedback-error-surface: var(--vwp-red-100);
+  --vwp-color-feedback-info-text: var(--vwp-blue-600);
+  --vwp-color-feedback-info-surface: var(--vwp-blue-100);
+
+  /* Dados (gráficos do dashboard) */
+  --vwp-color-data-1: var(--vwp-cyan-400);
+  --vwp-color-data-2: var(--vwp-blue-600);
+  --vwp-color-data-3: var(--vwp-blue-900);
+
+  /* Bordas compostas */
+  --vwp-border-default: var(--vwp-border-width-thin) solid var(--vwp-color-border-default);
+  --vwp-border-subtle: var(--vwp-border-width-thin) solid var(--vwp-color-border-subtle);
+  --vwp-border-strong: var(--vwp-border-width-thin) solid var(--vwp-color-border-strong);
+
+  /* Sombra */
+  --vwp-shadow-sm: 0 1px 3px rgba(14, 3, 32, 0.08);
+  --vwp-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+  /* Medidas fixas */
+  --vwp-size-content-max: 1200px;
+  --vwp-size-header-height: 94px;
+  --vwp-size-control-height: 50px;
+  --vwp-size-search-height: 56px;
+  --vwp-size-button-height: 44px;
+  --vwp-size-icon-button: 44px;
+
+  /* Tipografia — estilos (tamanho / entrelinha / peso / família) */
+  --vwp-type-display: 300 60px/72px var(--vwp-font-family-head);
+  --vwp-type-heading-xl: 300 48px/56px var(--vwp-font-family-head);
+  --vwp-type-heading-lg: 300 40px/48px var(--vwp-font-family-head);
+  --vwp-type-heading-md: 300 32px/40px var(--vwp-font-family-head);
+  --vwp-type-heading-sm: 700 24px/32px var(--vwp-font-family-head);
+  --vwp-type-title: 700 20px/28px var(--vwp-font-family-text);
+  --vwp-type-body-lg: 400 20px/30px var(--vwp-font-family-text);
+  --vwp-type-body: 400 16px/24px var(--vwp-font-family-text);
+  --vwp-type-body-sm: 400 14px/20px var(--vwp-font-family-text);
+  --vwp-type-caption: 400 12px/16px var(--vwp-font-family-text);
+}
+
+/* Breakpoints (CSS não aceita variável em media query; use estes valores):
+     sm 768px · md 1024px · lg 1200px · xl 1440px                          */
