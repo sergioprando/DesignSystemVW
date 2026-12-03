@@ -1,11 +1,10 @@
-Coloque aqui os arquivos das fontes da marca (se você tiver licença):
+Fontes da marca extraídas de "DELTA\Design System\typography (1).zip" (VW_Webfonts.zip), 03/12/2026:
 
-  VWHead-Light.woff2    (peso 300)
-  VWHead-Bold.woff2     (peso 700)
-  VWText-Light.woff2    (peso 300)
-  VWText-Regular.woff2  (peso 400)
-  VWText-Bold.woff2     (peso 700)
+  VWHead-Light.woff2    <- VWHeadWeb-Light.woff2   (peso 300)
+  VWHead-Bold.woff      <- VWHeadWeb-Bold.woff     (peso 700)
+  VWText-Light.woff2    <- VWTextWeb-Light.woff2   (peso 300)
+  VWText-Regular.woff   <- VWTextWeb-Regular.woff  (peso 400)
+  VWText-Bold.woff      <- VWTextWeb-Bold.woff     (peso 700)
 
-Os nomes precisam ser exatamente esses (src/styles/fonts.css aponta para eles).
-Enquanto os arquivos não estiverem aqui, a documentação usa a fonte substituta
-(Inter) e mostra um aviso na página de Tipografia.
+Bold e Regular só existem em .woff no pacote (sem .woff2).
+src/styles/fonts.css aponta para estes nomes.

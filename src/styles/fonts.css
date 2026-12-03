@@ -22,7 +22,7 @@
   font-family: 'VWHead';
   font-weight: 700;
   font-display: swap;
-  src: local('VW Head Bold'), local('VWHead-Bold'), url('/fonts/VWHead-Bold.woff2') format('woff2');
+  src: local('VW Head Bold'), local('VWHead-Bold'), url('/fonts/VWHead-Bold.woff') format('woff');
 }
 @font-face {
   font-family: 'VWText';
@@ -34,11 +34,11 @@
   font-family: 'VWText';
   font-weight: 400;
   font-display: swap;
-  src: local('VW Text'), local('VWText-Regular'), url('/fonts/VWText-Regular.woff2') format('woff2');
+  src: local('VW Text'), local('VWText-Regular'), url('/fonts/VWText-Regular.woff') format('woff');
 }
 @font-face {
   font-family: 'VWText';
   font-weight: 700;
   font-display: swap;
-  src: local('VW Text Bold'), local('VWText-Bold'), url('/fonts/VWText-Bold.woff2') format('woff2');
+  src: local('VW Text Bold'), local('VWText-Bold'), url('/fonts/VWText-Bold.woff') format('woff');
 }
