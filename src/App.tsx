@@ -9,6 +9,7 @@ import { Borders, Radius, Shadows } from './components/tokens/Effects'
 import { Icons, Logo } from './components/tokens/Brand'
 import { AtomBadge, AtomButton, AtomCheckbox, AtomChipCode, AtomChipStatus, AtomDivider, AtomIconButton, AtomInput, AtomLink, AtomRadio, AtomSelect, AtomTab } from './components/docs/AtomDocs'
 import { MolBreadcrumb, MolDashboardItem, MolFloatingSelect, MolLoadMore, MolSearch, MolTabs, MolViewToggle, OrgDashboardCard, OrgGlobalMenu, OrgHeader, OrgLinkCard, OrgModal, OrgSideMenu, OrgVehicleCard, OrgVehicleList } from './components/docs/PatternDocs'
+import { GuideJourneys, GuideScreens } from './components/docs/Guidelines'
 import { TplDetails, TplHome, TplList } from './components/docs/Templates'
 import { ExportTokens, MigrationGuide } from './components/docs/Delivery'
 import { Callout, SectionTitle } from './components/ui/Doc'
@@ -55,6 +56,8 @@ const SECTIONS: Record<string, ComponentType> = {
   'org-dashboard-card': OrgDashboardCard,
   'org-modal': OrgModal,
   'org-vehicle-list': OrgVehicleList,
+  'guide-journeys': GuideJourneys,
+  'guide-screens': GuideScreens,
   'tpl-home': TplHome,
   'tpl-list': TplList,
   'tpl-details': TplDetails,

@@ -110,6 +110,14 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    id: 'guidelines',
+    label: 'Diretrizes para construção de telas',
+    items: [
+      { id: 'guide-journeys', label: 'Definição de Jornadas', status: 'ready', phase: 5 },
+      { id: 'guide-screens', label: 'Construção de telas', status: 'ready', phase: 5 },
+    ],
+  },
+  {
     id: 'templates',
     label: 'Templates',
     items: [
