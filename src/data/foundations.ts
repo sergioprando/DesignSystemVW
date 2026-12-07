@@ -78,14 +78,42 @@ export const OFF_SCALE_SPACING = [
 /* ─── Grid, breakpoints e medidas fixas ──────────────────────────────────── */
 
 export const BREAKPOINTS = [
-  { name: 'sm', value: 768, origin: 'medido' as Origin, note: 'Tablet em pé. Abaixo disso, layout de celular (ainda não medido).' },
-  { name: 'md', value: 1024, origin: 'consolidado' as Origin, note: 'Encontrado como 1023 e 1024 px nas folhas de estilo.' },
-  { name: 'lg', value: 1200, origin: 'medido' as Origin, note: 'A partir daqui o conteúdo fica com a largura máxima.' },
-  { name: 'xl', value: 1440, origin: 'medido' as Origin, note: 'Telas grandes.' },
+  { name: 'xs', value: 0, origin: 'proposto' as Origin, note: 'Celular. Padrão do sistema (mobile first).' },
+  { name: 'sm', value: 768, origin: 'medido' as Origin, note: 'Tablet em pé. Aparece como min/max-width 768 e 769 nas folhas de estilo.' },
+  { name: 'md', value: 1024, origin: 'consolidado' as Origin, note: 'O breakpoint mais usado do portal (86 regras). Encontrado como 1023 e 1024 px.' },
+  { name: 'lg', value: 1264, origin: 'proposto' as Origin, note: 'Onde o conteúdo atinge 1200 px com 32 px de margem. Substitui o 1200 do portal.' },
+  { name: 'xl', value: 1440, origin: 'medido' as Origin, note: 'Telas grandes. Só 3 regras no portal; o layout não muda, só as margens crescem.' },
+]
+
+/** Grid proposto, um por faixa de breakpoint. */
+export const GRID_SPEC = [
+  { range: 'xs · até 767 px', columns: 4, gutter: 16, margin: 16, max: 'fluido', example: 'Celular (375 px): 4 colunas de 74 px' },
+  { range: 'sm · 768 a 1023 px', columns: 8, gutter: 24, margin: 24, max: 'fluido', example: 'Tablet (768 px): 8 colunas de 69 px' },
+  { range: 'md · 1024 a 1263 px', columns: 12, gutter: 24, margin: 32, max: 'fluido', example: 'Notebook (1024 px): 12 colunas de 58 px' },
+  { range: 'lg+ · a partir de 1264 px', columns: 12, gutter: 24, margin: 'auto (≥ 32)', max: '1200 px', example: 'Desktop (1440 px): 12 colunas de 78 px, margem de 120 px' },
+]
+
+/** Margem lateral medida (posição do título da página, em px) em cada tela e largura, 07/12/2026. */
+export const MEASURED_MARGINS = [
+  { page: 'Home', m375: '35', m768: '35', m1024: '0 ⚠', m1440: '112' },
+  { page: 'Veículos para entrega', m375: '15', m768: '26', m1024: '40', m1440: '112' },
+  { page: 'Detalhes de entrega', m375: '59', m768: '59', m1024: '75', m1440: '153' },
+  { page: 'Sign&Drive', m375: '14', m768: '24', m1024: '24', m1440: '96' },
+  { page: 'DEF', m375: '8', m768: '204 ⚠', m1024: '0 ⚠', m1440: '112' },
+  { page: 'Mercado de troca', m375: '16', m768: '31', m1024: '41', m1440: '120' },
+]
+
+export const GRID_FINDINGS = [
+  'O portal já carrega o grid responsivo do AEM, com 12 colunas, mas todos os blocos usam 12 de 12 (aem-GridColumn--default--12): o grid existe e não é usado para compor a tela.',
+  'Não há margem lateral comum. No celular ela varia de 8 a 59 px entre telas; em 1024 px a Home e o DEF encostam na borda (0 px) e o DEF ainda transborda até 1200 px, gerando rolagem horizontal.',
+  'A 1440 px quase tudo se alinha em 112 px (conteúdo de 1200 px), menos o Sign&Drive (96 px, conteúdo de 1232 px), o Mercado de troca (120 px) e Detalhes (153 px).',
+  'O Dashboard de entrega tem 1250 px e passa 50 px da borda direita do conteúdo a 1440 px; a 1280 px começa em 72 px, desalinhado dos 32 px do resto da Home.',
+  'Espaço entre cards: 0 px no celular (carrossel), 18 px no tablet e 11 px no desktop. Cards de veículo com 389 px (3 por linha) no desktop.',
+  'No tablet (768 px) o DEF mostra o conteúdo numa coluna estreita de 345 px centralizada, com metade da tela vazia.',
 ]
 
 export const FIXED_SIZES: (ScaleToken & { label: string })[] = [
-  { token: '--vwp-size-content-max', label: 'Largura do conteúdo', value: 1200, origin: 'consolidado', note: 'Conteúdo centralizado. O dashboard usa 1250 px hoje.' },
+  { token: '--vwp-size-content-max', label: 'Largura do conteúdo', value: 1200, origin: 'consolidado', note: 'Conteúdo centralizado. O dashboard usa 1250 px hoje e passa da borda.' },
   { token: '--vwp-size-header-height', label: 'Altura do header', value: 94, origin: 'medido', note: 'Sem borda, logo VW centralizado sobre uma linha horizontal.' },
   { token: '--vwp-size-search-height', label: 'Campo de busca', value: 56, origin: 'medido', note: 'Só a busca da Home.' },
   { token: '--vwp-size-control-height', label: 'Campo e select', value: 50, origin: 'medido', note: 'Todos os campos de formulário.' },

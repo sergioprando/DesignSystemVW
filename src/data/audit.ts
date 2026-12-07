@@ -35,5 +35,10 @@ export const AUDIT: AuditItem[] = [
   { area: 'Acessibilidade', issue: 'Chip de código com contraste insuficiente', where: '"DN 473" na Home', today: '#96A3A8 sobre #DFE4E8 = 2,0:1', fix: 'Texto --vwp-color-text-secondary ou strong-muted', severity: 'alta' },
   { area: 'Acessibilidade', issue: 'Texto secundário abaixo de 4,5:1 sobre cinza', where: 'Cards de links úteis', today: '#6A767D sobre #F3F4F5 = 4,2:1', fix: 'Usar --vwp-color-text-strong-muted em fundo muted', severity: 'média' },
   { area: 'Acessibilidade', issue: 'Borda de campo abaixo de 3:1', where: 'Campos e selects', today: '#C2CACF sobre branco = 1,7:1', fix: 'Avaliar borda grey-400 ou grey-500 nos campos (fase 3)', severity: 'média' },
-  { area: 'Acessibilidade', issue: 'Estados de foco, hover e erro não medidos', where: 'Todas as telas', today: 'Desconhecido', fix: 'Captura na fase 2', severity: 'média' },
+  { area: 'Acessibilidade', issue: 'Foco do teclado removido', where: 'Carrossel e busca de DN do dashboard', today: 'outline: 0 sem substituto', fix: '--vwp-color-focus-ring em :focus-visible', severity: 'alta' },
+  { area: 'Componente', issue: 'Quase nenhum estado de hover', where: 'Home: só 7 regras (menu, autocomplete, links úteis, dropdown)', today: 'Botões e links sem hover', fix: 'Estados hover/pressionado nos átomos (fase 3)', severity: 'média' },
+  { area: 'Componente', issue: 'Estado de erro só no formulário padrão do AEM', where: 'Home: 1 regra (:invalid)', today: 'Sem cor nem borda de erro', fix: '--vwp-color-feedback-error-*', severity: 'média' },
+  { area: 'Forma', issue: 'Sem margem lateral comum entre telas', where: 'Todas; 0 px na Home e no DEF a 1024 px', today: '8 a 59 px no celular', fix: '--vwp-grid-margin (16 / 24 / 32)', severity: 'alta' },
+  { area: 'Forma', issue: 'Rolagem horizontal a 1024 px', where: 'DEF', today: 'Conteúdo de 1200 px em tela de 1009', fix: '.vwp-container', severity: 'alta' },
+  { area: 'Forma', issue: 'Dashboard mais largo que o conteúdo', where: 'Home, a 1280 e 1440 px', today: '1250 px, desalinhado', fix: '--vwp-size-content-max (1200)', severity: 'média' },
 ]

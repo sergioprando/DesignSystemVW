@@ -43,7 +43,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Layout',
     items: [
       { id: 'spacing', label: 'Espaçamento', status: 'ready', phase: 1 },
-      { id: 'grid', label: 'Grid e breakpoints', status: 'partial', phase: 1 },
+      { id: 'grid', label: 'Grid e breakpoints', status: 'ready', phase: 1 },
       { id: 'sizes', label: 'Medidas fixas', status: 'ready', phase: 1 },
     ],
   },
