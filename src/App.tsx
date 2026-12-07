@@ -6,6 +6,8 @@ import { ContrastColors, PrimitiveColors, SemanticColors } from './components/to
 import { Typography } from './components/tokens/Typography'
 import { Grid, Sizes, Spacing } from './components/tokens/Layout'
 import { Borders, Radius, Shadows } from './components/tokens/Effects'
+import { Icons, Logo } from './components/tokens/Brand'
+import { AtomBadge, AtomButton, AtomCheckbox, AtomChipCode, AtomChipStatus, AtomDivider, AtomIconButton, AtomInput, AtomLink, AtomRadio, AtomSelect, AtomTab } from './components/docs/AtomDocs'
 import { Callout, SectionTitle } from './components/ui/Doc'
 import { ALL_ITEMS, PHASES } from './data/navigation'
 
@@ -21,6 +23,20 @@ const SECTIONS: Record<string, ComponentType> = {
   radius: Radius,
   borders: Borders,
   shadows: Shadows,
+  logo: Logo,
+  icons: Icons,
+  'atom-button': AtomButton,
+  'atom-icon-button': AtomIconButton,
+  'atom-link': AtomLink,
+  'atom-input': AtomInput,
+  'atom-select': AtomSelect,
+  'atom-checkbox': AtomCheckbox,
+  'atom-radio': AtomRadio,
+  'atom-chip-status': AtomChipStatus,
+  'atom-chip-code': AtomChipCode,
+  'atom-badge': AtomBadge,
+  'atom-tab': AtomTab,
+  'atom-divider': AtomDivider,
 }
 
 function ComingSoon({ id }: { id: string }) {

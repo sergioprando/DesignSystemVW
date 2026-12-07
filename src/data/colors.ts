@@ -48,6 +48,17 @@ export const PRIMITIVE_RAMPS: Ramp[] = [
     ],
   },
   {
+    id: 'status',
+    name: 'Status',
+    description: 'Cores dos chips de status. Estão no CSS do portal (07/12/2026), mas não apareciam nas telas do primeiro inventário.',
+    steps: [
+      { token: '--vwp-yellow-400', hex: '#FFD100', origin: 'medido', note: 'Status de atenção ("preenchimento")' },
+      { token: '--vwp-purple-700', hex: '#5B08A4', origin: 'medido', note: 'Status agendado' },
+      { token: '--vwp-blue-500', hex: '#005CB9', origin: 'medido', note: 'Status em andamento (Mercado de troca)' },
+      { token: '--vwp-red-600', hex: '#E3000F', origin: 'medido', note: 'Status cancelado; borda e ícone de erro' },
+    ],
+  },
+  {
     id: 'feedback',
     name: 'Feedback',
     description: 'O portal não tem nenhuma cor de sucesso, alerta ou erro. Estas são propostas, todas com contraste AA (4,5:1) sobre branco e sobre o próprio fundo.',
@@ -140,6 +151,19 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
       { token: '--vwp-color-feedback-error-surface', ref: '--vwp-red-100', hex: '#FCEBEE', origin: 'proposto', usage: 'Fundo de erro' },
       { token: '--vwp-color-feedback-info-text', ref: '--vwp-blue-600', hex: '#0040C5', origin: 'proposto', usage: 'Texto e ícone informativo' },
       { token: '--vwp-color-feedback-info-surface', ref: '--vwp-blue-100', hex: '#E8EEFB', origin: 'proposto', usage: 'Fundo informativo' },
+    ],
+  },
+  {
+    id: 'status',
+    name: 'Status',
+    description: 'Pares de fundo e texto do chip de status. Todos passam AA.',
+    tokens: [
+      { token: '--vwp-color-status-neutral-bg', ref: '--vwp-grey-200', hex: '#DFE4E8', origin: 'medido', usage: 'Aguardando (texto #001E50)' },
+      { token: '--vwp-color-status-attention-bg', ref: '--vwp-yellow-400', hex: '#FFD100', origin: 'medido', usage: 'Atenção / preenchimento (texto #001E50)' },
+      { token: '--vwp-color-status-scheduled-bg', ref: '--vwp-purple-700', hex: '#5B08A4', origin: 'medido', usage: 'Agendado (texto branco)' },
+      { token: '--vwp-color-status-progress-bg', ref: '--vwp-blue-500', hex: '#005CB9', origin: 'medido', usage: 'Em andamento (texto branco)' },
+      { token: '--vwp-color-status-done-bg', ref: '--vwp-green-700', hex: '#0B7A3B', origin: 'proposto', usage: 'Concluído / entregue (texto branco)' },
+      { token: '--vwp-color-status-cancelled-bg', ref: '--vwp-red-600', hex: '#E3000F', origin: 'medido', usage: 'Cancelado (texto branco)' },
     ],
   },
   {

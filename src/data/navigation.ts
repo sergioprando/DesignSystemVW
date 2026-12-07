@@ -60,26 +60,26 @@ export const NAV_GROUPS: NavGroup[] = [
     id: 'assets',
     label: 'Recursos',
     items: [
-      { id: 'logo', label: 'Logo', status: 'soon', phase: 2 },
-      { id: 'icons', label: 'Ícones', status: 'soon', phase: 2 },
+      { id: 'logo', label: 'Logo', status: 'ready', phase: 2 },
+      { id: 'icons', label: 'Ícones', status: 'ready', phase: 2 },
     ],
   },
   {
     id: 'atoms',
     label: 'Átomos',
     items: [
-      { id: 'atom-button', label: 'Botão', status: 'soon', phase: 3 },
-      { id: 'atom-icon-button', label: 'Botão de ícone', status: 'soon', phase: 3 },
-      { id: 'atom-link', label: 'Link', status: 'soon', phase: 3 },
-      { id: 'atom-input', label: 'Campo de texto', status: 'soon', phase: 3 },
-      { id: 'atom-select', label: 'Select', status: 'soon', phase: 3 },
-      { id: 'atom-checkbox', label: 'Checkbox', status: 'soon', phase: 3 },
-      { id: 'atom-radio', label: 'Rádio', status: 'soon', phase: 3 },
-      { id: 'atom-chip-status', label: 'Chip de status', status: 'soon', phase: 3 },
-      { id: 'atom-chip-code', label: 'Chip de código', status: 'soon', phase: 3 },
-      { id: 'atom-badge', label: 'Badge', status: 'soon', phase: 3 },
-      { id: 'atom-tab', label: 'Item de aba', status: 'soon', phase: 3 },
-      { id: 'atom-divider', label: 'Divisor', status: 'soon', phase: 3 },
+      { id: 'atom-button', label: 'Botão', status: 'ready', phase: 3 },
+      { id: 'atom-icon-button', label: 'Botão de ícone', status: 'ready', phase: 3 },
+      { id: 'atom-link', label: 'Link', status: 'ready', phase: 3 },
+      { id: 'atom-input', label: 'Campo de texto', status: 'ready', phase: 3 },
+      { id: 'atom-select', label: 'Select', status: 'ready', phase: 3 },
+      { id: 'atom-checkbox', label: 'Checkbox', status: 'ready', phase: 3 },
+      { id: 'atom-radio', label: 'Rádio', status: 'ready', phase: 3 },
+      { id: 'atom-chip-status', label: 'Chip de status', status: 'ready', phase: 3 },
+      { id: 'atom-chip-code', label: 'Chip de código', status: 'ready', phase: 3 },
+      { id: 'atom-badge', label: 'Badge', status: 'ready', phase: 3 },
+      { id: 'atom-tab', label: 'Item de aba', status: 'ready', phase: 3 },
+      { id: 'atom-divider', label: 'Divisor', status: 'ready', phase: 3 },
     ],
   },
   {
@@ -124,10 +124,10 @@ export const ALL_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items)
 export const PHASES = [
   { n: 0, name: 'Estrutura', what: 'Projeto, shell e navegação' },
   { n: 1, name: 'Fundamentos', what: 'Tokens de cor, tipografia, espaçamento, grid, forma e auditoria' },
-  { n: 2, name: 'Captura de lacunas', what: 'Hover, foco, erro, mobile, ícones e logo no portal' },
+  { n: 2, name: 'Captura de lacunas', what: 'Grid, estados, ícones e logo medidos no portal' },
   { n: 3, name: 'Átomos', what: '12 componentes base com estados reais' },
   { n: 4, name: 'Moléculas e organismos', what: '7 moléculas e 7 organismos' },
   { n: 5, name: 'Templates e entrega', what: '3 telas, exportação de tokens e guia de migração' },
 ]
 
-export const CURRENT_PHASE = 1
+export const CURRENT_PHASE = 3

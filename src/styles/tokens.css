@@ -41,6 +41,12 @@
   --vwp-white: #ffffff;
   --vwp-black: #000000; /* [medido] só para referência; não usar em texto */
 
+  /* Status — cores dos chips de status do portal (não apareciam nas telas do inventário) */
+  --vwp-yellow-400: #ffd100; /* [medido] status "Aguardando preenchimento" */
+  --vwp-purple-700: #5b08a4; /* [medido] status "Agendamento" */
+  --vwp-blue-500: #005cb9; /* [medido] status "Em andamento" (Mercado de troca) */
+  --vwp-red-600: #e3000f; /* [medido] status "Cancelado"; vira borda e ícone de erro */
+
   /* Feedback — o portal não tem nenhuma cor de feedback */
   --vwp-green-700: #0b7a3b; /* [proposto] */
   --vwp-green-100: #e7f4ec; /* [proposto] */
@@ -126,6 +132,31 @@
   --vwp-color-data-1: var(--vwp-cyan-400);
   --vwp-color-data-2: var(--vwp-blue-600);
   --vwp-color-data-3: var(--vwp-blue-900);
+
+  /* Status (chips) */
+  --vwp-color-status-neutral-bg: var(--vwp-grey-200);
+  --vwp-color-status-neutral-fg: var(--vwp-blue-900);
+  --vwp-color-status-attention-bg: var(--vwp-yellow-400);
+  --vwp-color-status-attention-fg: var(--vwp-blue-900);
+  --vwp-color-status-scheduled-bg: var(--vwp-purple-700);
+  --vwp-color-status-scheduled-fg: var(--vwp-white);
+  --vwp-color-status-progress-bg: var(--vwp-blue-500);
+  --vwp-color-status-progress-fg: var(--vwp-white);
+  --vwp-color-status-done-bg: var(--vwp-green-700); /* [proposto] */
+  --vwp-color-status-done-fg: var(--vwp-white);
+  --vwp-color-status-cancelled-bg: var(--vwp-red-600);
+  --vwp-color-status-cancelled-fg: var(--vwp-white);
+
+  /* Campos: borda com 3:1 de contraste (a do portal, #C2CACF, tem 1,7:1) [proposto] */
+  --vwp-color-border-input: var(--vwp-grey-500);
+  --vwp-color-border-error: var(--vwp-red-600);
+
+  /* Estados de interação [proposto: o portal não tem hover nem pressionado] */
+  --vwp-color-brand-hover: var(--vwp-blue-700);
+  --vwp-color-brand-pressed: var(--vwp-blue-950);
+  --vwp-color-surface-hover: var(--vwp-grey-100);
+  --vwp-color-surface-pressed: var(--vwp-grey-200);
+  --vwp-focus-ring: 0 0 0 2px var(--vwp-white), 0 0 0 4px var(--vwp-color-focus-ring);
 
   /* Bordas compostas */
   --vwp-border-default: var(--vwp-border-width-thin) solid var(--vwp-color-border-default);

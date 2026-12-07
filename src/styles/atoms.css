@@ -1,0 +1,324 @@
+/*
+  Átomos do VW Pilot Design System.
+  Base: regras CSS do portal lidas em 07/12/2026 (.button, .input-group, .vwone-dropdown,
+  .vwone-def__custom-radio, .vehicle-delivery__status, .vwone-delivery-list__view-button…).
+  Estados que o portal não tem (hover, pressionado, foco visível, erro) são propostos.
+
+  Cada estado também responde a uma classe .is-* (is-hover, is-active, is-focus),
+  usada só na documentação para mostrar o estado parado.
+*/
+
+/* ─── Botão ──────────────────────────────────────────────── */
+.vwp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vwp-space-2);
+  box-sizing: border-box;
+  height: var(--vwp-size-button-height);
+  padding: 0 var(--vwp-space-8);
+  border: 1px solid var(--vwp-color-interactive-brand);
+  border-radius: var(--vwp-radius-full);
+  background: var(--vwp-color-interactive-brand);
+  color: var(--vwp-color-text-inverse);
+  font: var(--vwp-type-body);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.vwp-btn svg { width: 20px; height: 20px; flex: none; }
+.vwp-btn--block { width: 100%; }
+.vwp-btn:hover, .vwp-btn.is-hover { background: var(--vwp-color-brand-hover); border-color: var(--vwp-color-brand-hover); }
+.vwp-btn:active, .vwp-btn.is-active { background: var(--vwp-color-brand-pressed); border-color: var(--vwp-color-brand-pressed); }
+.vwp-btn:focus-visible, .vwp-btn.is-focus { outline: none; box-shadow: var(--vwp-focus-ring); }
+
+.vwp-btn--secondary { background: var(--vwp-color-surface-default); color: var(--vwp-color-text-primary); }
+.vwp-btn--secondary:hover, .vwp-btn--secondary.is-hover { background: var(--vwp-color-surface-hover); border-color: var(--vwp-color-interactive-brand); }
+.vwp-btn--secondary:active, .vwp-btn--secondary.is-active { background: var(--vwp-color-surface-pressed); border-color: var(--vwp-color-interactive-brand); }
+
+.vwp-btn--tertiary {
+  height: auto;
+  padding: var(--vwp-space-1) 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--vwp-color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vwp-btn--tertiary:hover, .vwp-btn--tertiary.is-hover { background: transparent; border-color: transparent; color: var(--vwp-color-interactive-default); }
+.vwp-btn--tertiary:active, .vwp-btn--tertiary.is-active { background: transparent; border-color: transparent; color: var(--vwp-color-brand-pressed); }
+.vwp-btn--tertiary:focus-visible, .vwp-btn--tertiary.is-focus { border-radius: var(--vwp-radius-xs); }
+
+.vwp-btn:disabled, .vwp-btn.is-disabled {
+  background: var(--vwp-color-surface-disabled);
+  border-color: var(--vwp-color-surface-disabled);
+  color: var(--vwp-color-text-strong-muted);
+  cursor: not-allowed;
+}
+.vwp-btn--secondary:disabled, .vwp-btn--secondary.is-disabled { background: var(--vwp-color-surface-default); border-color: var(--vwp-color-text-disabled); color: var(--vwp-color-text-secondary); }
+.vwp-btn--tertiary:disabled, .vwp-btn--tertiary.is-disabled { background: transparent; border-color: transparent; color: var(--vwp-color-text-secondary); }
+
+.vwp-btn.is-loading { pointer-events: none; }
+.vwp-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: vwp-spin 0.8s linear infinite;
+}
+@keyframes vwp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .vwp-spinner { animation-duration: 2.4s; } }
+
+/* ─── Botão de ícone ─────────────────────────────────────── */
+.vwp-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--vwp-size-icon-button);
+  height: var(--vwp-size-icon-button);
+  padding: 0;
+  border: 1px solid var(--vwp-color-text-disabled);
+  border-radius: var(--vwp-radius-full);
+  background: var(--vwp-color-surface-default);
+  color: var(--vwp-color-text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.vwp-icon-btn svg { width: 24px; height: 24px; }
+.vwp-icon-btn:hover, .vwp-icon-btn.is-hover { border-color: var(--vwp-color-interactive-brand); color: var(--vwp-color-interactive-brand); }
+.vwp-icon-btn:active, .vwp-icon-btn.is-active { background: var(--vwp-color-surface-pressed); }
+.vwp-icon-btn:focus-visible, .vwp-icon-btn.is-focus { outline: none; box-shadow: var(--vwp-focus-ring); }
+.vwp-icon-btn[aria-pressed='true'], .vwp-icon-btn.is-selected { background: var(--vwp-color-interactive-default); border-color: var(--vwp-color-interactive-default); color: var(--vwp-color-text-inverse); }
+.vwp-icon-btn:disabled, .vwp-icon-btn.is-disabled { background: var(--vwp-color-surface-muted); border-color: var(--vwp-color-border-subtle); color: var(--vwp-color-text-disabled); cursor: not-allowed; }
+.vwp-icon-btn--ghost { border-color: transparent; background: transparent; color: var(--vwp-color-interactive-brand); }
+
+/* ─── Link ───────────────────────────────────────────────── */
+.vwp-link {
+  color: var(--vwp-color-text-link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--vwp-radius-xs);
+  cursor: pointer;
+}
+.vwp-link--strong { font-weight: 700; }
+.vwp-link:hover, .vwp-link.is-hover { color: var(--vwp-color-interactive-default); text-decoration-thickness: 2px; }
+.vwp-link:active, .vwp-link.is-active { color: var(--vwp-color-brand-pressed); }
+.vwp-link:focus-visible, .vwp-link.is-focus { outline: none; box-shadow: var(--vwp-focus-ring); }
+
+/* ─── Campo de texto (rótulo flutuante) ──────────────────── */
+.vwp-field { position: relative; display: block; width: 100%; font: var(--vwp-type-body); }
+.vwp-field__control {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--vwp-size-control-height);
+  padding: 22px var(--vwp-space-4) 6px;
+  border: 1px solid var(--vwp-color-border-input);
+  border-radius: var(--vwp-radius-md);
+  background: var(--vwp-color-surface-default);
+  color: var(--vwp-color-text-body);
+  font: var(--vwp-type-body);
+  appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.vwp-field__control::placeholder { color: transparent; }
+.vwp-field__label {
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--vwp-color-text-secondary);
+  font: var(--vwp-type-body);
+  pointer-events: none;
+  transition: top 0.15s, font-size 0.15s, transform 0.15s;
+}
+.vwp-field__control:focus + .vwp-field__label,
+.vwp-field__control:not(:placeholder-shown) + .vwp-field__label,
+.vwp-field.is-filled .vwp-field__label,
+.vwp-field.is-focus .vwp-field__label {
+  top: 7px;
+  transform: none;
+  font: var(--vwp-type-caption);
+  color: var(--vwp-color-interactive-brand);
+}
+.vwp-field--icon .vwp-field__control { padding-right: 48px; }
+.vwp-field--lead .vwp-field__control { padding-left: 48px; }
+.vwp-field--lead .vwp-field__label { left: 49px; }
+.vwp-field__icon {
+  position: absolute;
+  top: 25px;
+  transform: translateY(-50%);
+  right: var(--vwp-space-4);
+  display: flex;
+  color: var(--vwp-color-interactive-brand);
+  pointer-events: none;
+}
+.vwp-field--lead .vwp-field__icon { left: var(--vwp-space-4); right: auto; }
+.vwp-field__icon svg { width: 20px; height: 20px; }
+.vwp-field__control:hover, .vwp-field.is-hover .vwp-field__control { border-color: var(--vwp-color-interactive-brand); }
+.vwp-field__control:focus, .vwp-field.is-focus .vwp-field__control { outline: none; border-color: var(--vwp-color-interactive-default); box-shadow: inset 0 0 0 1px var(--vwp-color-interactive-default); }
+.vwp-field.is-error .vwp-field__control { border-color: var(--vwp-color-border-error); box-shadow: inset 0 0 0 1px var(--vwp-color-border-error); }
+.vwp-field.is-error .vwp-field__label { color: var(--vwp-color-feedback-error-text); }
+.vwp-field__control:disabled, .vwp-field.is-disabled .vwp-field__control { background: var(--vwp-color-surface-muted); border-color: var(--vwp-color-border-default); color: var(--vwp-color-text-secondary); cursor: not-allowed; }
+.vwp-field.is-disabled .vwp-field__label, .vwp-field.is-disabled .vwp-field__icon { color: var(--vwp-color-text-secondary); }
+.vwp-field__hint { display: flex; gap: var(--vwp-space-1); margin: var(--vwp-space-1) 0 0 var(--vwp-space-4); font: var(--vwp-type-caption); color: var(--vwp-color-text-secondary); }
+.vwp-field.is-error .vwp-field__hint { color: var(--vwp-color-feedback-error-text); }
+
+/* ─── Select ─────────────────────────────────────────────── */
+.vwp-select { min-width: 200px; }
+.vwp-select .vwp-field__control { padding-right: 48px; cursor: pointer; text-align: left; }
+.vwp-select__menu {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: calc(100% + var(--vwp-space-1));
+  margin: 0;
+  padding: var(--vwp-space-2) 0;
+  list-style: none;
+  background: var(--vwp-color-surface-default);
+  border-radius: var(--vwp-radius-md);
+  box-shadow: var(--vwp-shadow-lg);
+}
+.vwp-select__menu.is-static { position: static; margin-top: var(--vwp-space-1); }
+.vwp-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--vwp-space-3) var(--vwp-space-4);
+  font: var(--vwp-type-body-sm);
+  color: var(--vwp-color-text-primary);
+  cursor: pointer;
+}
+.vwp-select__option:hover, .vwp-select__option.is-hover { background: var(--vwp-color-surface-hover); }
+.vwp-select__option[aria-selected='true'] { font-weight: 700; }
+.vwp-select__option svg { width: 16px; height: 16px; color: var(--vwp-color-interactive-default); }
+
+/* ─── Checkbox e rádio ───────────────────────────────────── */
+.vwp-choice { display: inline-flex; align-items: center; gap: var(--vwp-space-3); font: var(--vwp-type-body); color: var(--vwp-color-text-body); cursor: pointer; }
+.vwp-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.vwp-choice__box {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--vwp-color-interactive-brand);
+  border-radius: var(--vwp-radius-xs);
+  background: var(--vwp-color-surface-default);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.vwp-choice--radio .vwp-choice__box { width: 21px; height: 21px; border-radius: 50%; }
+.vwp-choice input:checked + .vwp-choice__box, .vwp-choice.is-checked .vwp-choice__box { background: var(--vwp-color-interactive-default); border-color: var(--vwp-color-interactive-default); }
+.vwp-choice:not(.vwp-choice--radio) input:checked + .vwp-choice__box::after,
+.vwp-choice.is-checked:not(.vwp-choice--radio) .vwp-choice__box::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--vwp-white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.vwp-choice--radio input:checked + .vwp-choice__box::after,
+.vwp-choice--radio.is-checked .vwp-choice__box::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--vwp-white);
+}
+.vwp-choice:hover .vwp-choice__box, .vwp-choice.is-hover .vwp-choice__box { box-shadow: 0 0 0 6px var(--vwp-color-surface-hover); }
+.vwp-choice input:focus-visible + .vwp-choice__box, .vwp-choice.is-focus .vwp-choice__box { box-shadow: var(--vwp-focus-ring); }
+.vwp-choice.is-error .vwp-choice__box { border-color: var(--vwp-color-border-error); }
+.vwp-choice.is-disabled { color: var(--vwp-color-text-secondary); cursor: not-allowed; }
+.vwp-choice.is-disabled .vwp-choice__box { border-color: var(--vwp-color-text-disabled); background: var(--vwp-color-surface-muted); box-shadow: none; }
+.vwp-choice.is-disabled.is-checked .vwp-choice__box { background: var(--vwp-color-text-disabled); }
+
+/* ─── Chip de status ─────────────────────────────────────── */
+.vwp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vwp-space-1);
+  padding: var(--vwp-space-1) var(--vwp-space-2) var(--vwp-space-1) var(--vwp-space-1);
+  border-radius: var(--vwp-radius-xs);
+  font: var(--vwp-type-body-sm);
+  white-space: nowrap;
+  background: var(--vwp-color-status-neutral-bg);
+  color: var(--vwp-color-status-neutral-fg);
+}
+.vwp-status svg { width: 12px; height: 12px; flex: none; }
+.vwp-status--attention { background: var(--vwp-color-status-attention-bg); color: var(--vwp-color-status-attention-fg); }
+.vwp-status--scheduled { background: var(--vwp-color-status-scheduled-bg); color: var(--vwp-color-status-scheduled-fg); }
+.vwp-status--progress { background: var(--vwp-color-status-progress-bg); color: var(--vwp-color-status-progress-fg); }
+.vwp-status--done { background: var(--vwp-color-status-done-bg); color: var(--vwp-color-status-done-fg); }
+.vwp-status--cancelled { background: var(--vwp-color-status-cancelled-bg); color: var(--vwp-color-status-cancelled-fg); }
+
+/* ─── Chip de código ─────────────────────────────────────── */
+.vwp-code {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--vwp-space-1) var(--vwp-space-2);
+  border-radius: var(--vwp-radius-xs);
+  background: var(--vwp-color-surface-subtle);
+  color: var(--vwp-color-text-strong-muted);
+  font: var(--vwp-type-body-sm);
+  white-space: nowrap;
+}
+
+/* ─── Badge ──────────────────────────────────────────────── */
+.vwp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vwp-space-1);
+  height: 24px;
+  padding: 0 var(--vwp-space-2);
+  border-radius: var(--vwp-radius-full);
+  background: var(--vwp-color-surface-disabled);
+  color: var(--vwp-color-text-primary);
+  font: var(--vwp-type-caption);
+  white-space: nowrap;
+}
+.vwp-badge svg { width: 14px; height: 14px; }
+.vwp-badge--brand { background: var(--vwp-color-brand-primary); color: var(--vwp-color-text-inverse); }
+.vwp-badge--count { min-width: 24px; justify-content: center; padding: 0 6px; background: var(--vwp-color-interactive-default); color: var(--vwp-color-text-inverse); font-weight: 700; }
+
+/* ─── Item de aba ────────────────────────────────────────── */
+.vwp-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vwp-space-2);
+  padding: var(--vwp-space-3) 0;
+  border: 0;
+  background: none;
+  color: var(--vwp-color-text-link);
+  font: var(--vwp-type-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vwp-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: var(--vwp-border-width-indicator);
+  background: transparent;
+}
+.vwp-tab:hover::after, .vwp-tab.is-hover::after { background: var(--vwp-color-border-default); }
+.vwp-tab[aria-selected='true'], .vwp-tab.is-selected { font-weight: 700; }
+.vwp-tab[aria-selected='true']::after, .vwp-tab.is-selected::after { background: var(--vwp-color-border-strong); }
+.vwp-tab:focus-visible, .vwp-tab.is-focus { outline: none; box-shadow: var(--vwp-focus-ring); border-radius: var(--vwp-radius-xs); }
+.vwp-tab:disabled, .vwp-tab.is-disabled { color: var(--vwp-color-text-disabled); cursor: not-allowed; }
+.vwp-tab:disabled::after, .vwp-tab.is-disabled::after { background: transparent; }
+.vwp-tablist { display: flex; gap: var(--vwp-space-8); border-bottom: var(--vwp-border-subtle); overflow-x: auto; }
+
+/* ─── Divisor ────────────────────────────────────────────── */
+.vwp-divider { height: 0; margin: 0; border: 0; border-top: var(--vwp-border-subtle); }
+.vwp-divider--strong { border-top-color: var(--vwp-color-border-default); }
+.vwp-divider--vertical { width: 0; height: auto; align-self: stretch; border-top: 0; border-left: var(--vwp-border-subtle); }
