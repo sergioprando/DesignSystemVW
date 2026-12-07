@@ -1,4 +1,4 @@
-import { useId, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useId, useState, type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode } from 'react'
 import { ICONS, VW_LOGO } from '../../data/icons'
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ')
@@ -262,7 +262,7 @@ export function Badge({ children, tone, icon }: { children: ReactNode; tone?: 'b
   )
 }
 
-export function Tab({ selected, state, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean; state?: string }) {
+export function Tab({ selected, state, children, ...rest }: ComponentProps<'button'> & { selected?: boolean; state?: string }) {
   return (
     <button type="button" role="tab" aria-selected={!!selected} className={cx('vwp-tab', state)} {...rest}>
       {children}

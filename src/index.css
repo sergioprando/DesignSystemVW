@@ -2,6 +2,7 @@
 @import './styles/fonts.css';
 @import './styles/tokens.css';
 @import './styles/atoms.css';
+@import './styles/patterns.css';
 
 /*
   Tailwind é usado aqui apenas para layout (flex, grid, espaçamento utilitário).

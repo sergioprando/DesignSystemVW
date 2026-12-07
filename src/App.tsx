@@ -8,6 +8,7 @@ import { Grid, Sizes, Spacing } from './components/tokens/Layout'
 import { Borders, Radius, Shadows } from './components/tokens/Effects'
 import { Icons, Logo } from './components/tokens/Brand'
 import { AtomBadge, AtomButton, AtomCheckbox, AtomChipCode, AtomChipStatus, AtomDivider, AtomIconButton, AtomInput, AtomLink, AtomRadio, AtomSelect, AtomTab } from './components/docs/AtomDocs'
+import { MolBreadcrumb, MolDashboardItem, MolFloatingSelect, MolLoadMore, MolSearch, MolTabs, MolViewToggle, OrgDashboardCard, OrgHeader, OrgLinkCard, OrgModal, OrgSideMenu, OrgVehicleCard, OrgVehicleList } from './components/docs/PatternDocs'
 import { Callout, SectionTitle } from './components/ui/Doc'
 import { ALL_ITEMS, PHASES } from './data/navigation'
 
@@ -37,6 +38,20 @@ const SECTIONS: Record<string, ComponentType> = {
   'atom-badge': AtomBadge,
   'atom-tab': AtomTab,
   'atom-divider': AtomDivider,
+  'mol-search': MolSearch,
+  'mol-floating-select': MolFloatingSelect,
+  'mol-tabs': MolTabs,
+  'mol-breadcrumb': MolBreadcrumb,
+  'mol-view-toggle': MolViewToggle,
+  'mol-dashboard-item': MolDashboardItem,
+  'mol-load-more': MolLoadMore,
+  'org-header': OrgHeader,
+  'org-side-menu': OrgSideMenu,
+  'org-vehicle-card': OrgVehicleCard,
+  'org-link-card': OrgLinkCard,
+  'org-dashboard-card': OrgDashboardCard,
+  'org-modal': OrgModal,
+  'org-vehicle-list': OrgVehicleList,
 }
 
 function ComingSoon({ id }: { id: string }) {

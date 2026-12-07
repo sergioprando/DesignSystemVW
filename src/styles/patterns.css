@@ -1,0 +1,322 @@
+/*
+  Moléculas e organismos do VW Pilot Design System.
+  Medidas lidas no portal em 07/12/2026 (Home e Veículos para entrega, 1536 px):
+  .vwone-header, .vwone-header-upper-menu, .vehicle-delivery__card, .vwone-links-list-cards,
+  .dashboard-entrega__*, .vwone-delivery-list__*, .vwone-breadcrumb, .modal__footer.
+  Tudo é montado sobre os átomos (atoms.css) e os tokens (tokens.css).
+*/
+
+/* ═══ MOLÉCULAS ═══════════════════════════════════════════ */
+
+/* ─── Campo de busca ─────────────────────────────────────── */
+.vwp-search { position: relative; width: 100%; max-width: 430px; }
+.vwp-search .vwp-field__control { padding-right: 48px; }
+.vwp-search .vwp-field__label { right: 48px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vwp-search__clear {
+  position: absolute;
+  top: 25px;
+  right: var(--vwp-space-2);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--vwp-radius-full);
+  background: transparent;
+  color: var(--vwp-color-text-primary);
+  cursor: pointer;
+}
+.vwp-search__clear:hover { background: var(--vwp-color-surface-hover); }
+.vwp-search__clear:focus-visible { outline: none; box-shadow: var(--vwp-focus-ring); }
+.vwp-search__clear svg { width: 20px; height: 20px; }
+
+/* ─── Select múltiplo com rótulo flutuante (DN) ──────────── */
+.vwp-multi__value { display: flex; align-items: center; gap: var(--vwp-space-1); min-width: 0; }
+.vwp-multi__value span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vwp-multi__more {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: var(--vwp-radius-lg);
+  background: var(--vwp-purple-700);
+  color: var(--vwp-white);
+  font: 700 12px/16px var(--vwp-font-family-text);
+}
+.vwp-multi__menu { display: flex; flex-direction: column; gap: var(--vwp-space-1); max-height: 305px; overflow-y: auto; padding: var(--vwp-space-2); }
+.vwp-multi__filter {
+  margin-bottom: var(--vwp-space-2);
+  padding: var(--vwp-space-2) var(--vwp-space-2) var(--vwp-space-3);
+  border-bottom: var(--vwp-border-subtle);
+  display: flex;
+  align-items: center;
+  gap: var(--vwp-space-2);
+  color: var(--vwp-color-text-secondary);
+}
+.vwp-multi__filter input { flex: 1; min-width: 0; border: 0; outline: 0; font: var(--vwp-type-body-sm); color: var(--vwp-color-text-primary); background: transparent; }
+.vwp-multi__menu .vwp-choice { padding: var(--vwp-space-2); border-radius: var(--vwp-radius-sm); }
+.vwp-multi__menu .vwp-choice:hover { background: var(--vwp-color-surface-hover); }
+
+/* ─── Grupo de abas ──────────────────────────────────────── */
+.vwp-tabs__count { font-weight: inherit; }
+
+/* ─── Breadcrumb ─────────────────────────────────────────── */
+.vwp-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vwp-space-2); margin: 0; padding: 0; list-style: none; font: var(--vwp-type-body-sm); color: var(--vwp-color-text-primary); }
+.vwp-breadcrumb li { display: inline-flex; align-items: center; gap: var(--vwp-space-2); }
+.vwp-breadcrumb a { color: inherit; text-decoration: underline; text-underline-offset: 3px; border-radius: var(--vwp-radius-xs); }
+.vwp-breadcrumb a:hover { color: var(--vwp-color-interactive-default); }
+.vwp-breadcrumb a:focus-visible { outline: none; box-shadow: var(--vwp-focus-ring); }
+.vwp-breadcrumb [aria-current='page'] { font-weight: 700; }
+.vwp-breadcrumb svg { width: 8px; height: 12px; color: var(--vwp-color-text-secondary); }
+
+/* ─── Alternância lista/grade ────────────────────────────── */
+.vwp-view-toggle { display: inline-flex; gap: 6px; }
+
+/* ─── Item do dashboard ──────────────────────────────────── */
+.vwp-dash-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vwp-space-2);
+  box-sizing: border-box;
+  min-height: 65px;
+  padding: var(--vwp-space-3) var(--vwp-space-4);
+  border-radius: var(--vwp-radius-lg);
+  background: var(--vwp-color-surface-muted);
+  color: var(--vwp-color-text-primary);
+}
+.vwp-dash-item__label { display: flex; flex: 1; align-items: center; gap: var(--vwp-space-2); font: var(--vwp-type-body); }
+.vwp-dash-item__dot { width: 12px; height: 12px; border-radius: var(--vwp-radius-full); flex: none; }
+.vwp-dash-item__value { margin-right: var(--vwp-space-2); font: 700 20px/28px var(--vwp-font-family-text); white-space: nowrap; }
+.vwp-dash-item__pct { padding: var(--vwp-space-1) var(--vwp-space-2); border-radius: var(--vwp-radius-lg); background: var(--vwp-color-surface-default); font: 700 16px/1 var(--vwp-font-family-text); white-space: nowrap; }
+
+/* ─── Carregar mais ──────────────────────────────────────── */
+.vwp-load-more { display: flex; flex-direction: column; align-items: center; gap: var(--vwp-space-3); margin: var(--vwp-space-8) auto; }
+.vwp-load-more .vwp-btn { width: 100%; max-width: 378px; }
+.vwp-load-more__count { margin: 0; font: var(--vwp-type-body-sm); color: var(--vwp-color-text-strong-muted); }
+.vwp-load-more__bar { width: 200px; height: 4px; border-radius: var(--vwp-radius-full); background: var(--vwp-color-surface-subtle); overflow: hidden; }
+.vwp-load-more__bar span { display: block; height: 100%; background: var(--vwp-color-interactive-brand); }
+
+/* ═══ ORGANISMOS ══════════════════════════════════════════ */
+
+/* ─── Header ─────────────────────────────────────────────── */
+.vwp-header {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--vwp-size-header-height);
+  padding-top: var(--vwp-space-4);
+  background: var(--vwp-color-surface-default);
+  color: var(--vwp-color-text-primary);
+}
+.vwp-header__bar { display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 var(--vwp-space-4); }
+.vwp-header__actions { display: flex; align-items: center; gap: var(--vwp-space-4); }
+.vwp-header__divider { position: relative; display: flex; justify-content: center; height: 48px; margin-top: -10px; }
+.vwp-header__divider::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--vwp-color-brand-primary); }
+.vwp-header__logo { position: relative; padding: 0 var(--vwp-space-4); background: var(--vwp-color-surface-default); color: var(--vwp-color-brand-primary); }
+@media (max-width: 767px) {
+  .vwp-header__logo svg { width: 40px; height: 40px; }
+}
+
+/* ─── Menu lateral ───────────────────────────────────────── */
+.vwp-side-menu {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vwp-space-10);
+  padding: var(--vwp-space-10) var(--vwp-space-30);
+  background: radial-gradient(var(--vwp-blue-700), var(--vwp-blue-900));
+  color: var(--vwp-white);
+}
+.vwp-side-menu--overlay { position: fixed; inset: 0; z-index: 99; overflow-y: auto; }
+.vwp-side-menu__close {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vwp-space-2);
+  padding: var(--vwp-space-1);
+  border: 0;
+  border-radius: var(--vwp-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: var(--vwp-type-body-sm);
+  cursor: pointer;
+}
+.vwp-side-menu__close svg { width: 16px; height: 16px; }
+.vwp-side-menu__close:focus-visible, .vwp-side-menu a:focus-visible { outline: 2px solid var(--vwp-white); outline-offset: 2px; }
+.vwp-side-menu__nav { display: flex; flex-direction: column; gap: var(--vwp-space-4); margin: 0; padding: 0; list-style: none; }
+.vwp-side-menu__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vwp-space-3);
+  color: inherit;
+  font: var(--vwp-type-heading-md);
+  text-decoration: none;
+  border-radius: var(--vwp-radius-xs);
+}
+.vwp-side-menu__link svg { width: 24px; height: 24px; opacity: 0; transform: translateX(-8px); transition: opacity 0.15s, transform 0.15s; }
+.vwp-side-menu__link:hover, .vwp-side-menu__link[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.vwp-side-menu__link:hover svg, .vwp-side-menu__link[aria-current='page'] svg { opacity: 1; transform: none; }
+.vwp-side-menu__aux { display: flex; flex-wrap: wrap; gap: var(--vwp-space-6); margin: auto 0 0; padding: var(--vwp-space-6) 0 0; border-top: 1px solid rgba(255, 255, 255, 0.3); list-style: none; }
+.vwp-side-menu__aux a { display: inline-flex; align-items: center; gap: var(--vwp-space-2); color: inherit; font: var(--vwp-type-body-sm); text-decoration: underline; text-underline-offset: 3px; }
+.vwp-side-menu__aux svg { width: 20px; height: 20px; }
+@media (max-width: 1023px) {
+  .vwp-side-menu { padding: var(--vwp-space-6) var(--vwp-space-4); }
+  .vwp-side-menu__link { font: 300 24px/32px var(--vwp-font-family-head); }
+}
+
+/* ─── Card de veículo ────────────────────────────────────── */
+.vwp-vehicle-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--vwp-space-4);
+  border: 1px solid var(--vwp-color-border-default);
+  border-radius: var(--vwp-radius-md);
+  background: var(--vwp-color-surface-default);
+  color: var(--vwp-color-text-body);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.vwp-vehicle-card:hover, .vwp-vehicle-card.is-hover { border-color: var(--vwp-color-interactive-brand); box-shadow: var(--vwp-shadow-sm); }
+.vwp-vehicle-card__tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vwp-space-2); }
+.vwp-vehicle-card__model { margin: var(--vwp-space-4) 0 var(--vwp-space-1); font: 700 16px/24px var(--vwp-font-family-head); color: var(--vwp-color-text-primary); }
+.vwp-vehicle-card__owner { margin: 0; font: var(--vwp-type-body-sm); color: var(--vwp-color-text-strong-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vwp-vehicle-card__meta { margin: 0; font: var(--vwp-type-caption); color: var(--vwp-color-text-strong-muted); }
+.vwp-vehicle-card__footer { display: flex; justify-content: flex-end; margin-top: auto; padding-top: var(--vwp-space-3); }
+
+.vwp-chassis { display: inline-flex; align-items: center; gap: 6px; font: var(--vwp-type-body-sm); color: var(--vwp-color-text-strong-muted); }
+.vwp-chassis button {
+  display: inline-flex;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--vwp-radius-xs);
+  background: transparent;
+  color: var(--vwp-color-text-primary);
+  cursor: pointer;
+}
+.vwp-chassis button:hover { background: var(--vwp-color-surface-hover); }
+.vwp-chassis button:focus-visible { outline: none; box-shadow: var(--vwp-focus-ring); }
+.vwp-chassis svg { width: 16px; height: 16px; }
+
+/* ─── Card de link útil ──────────────────────────────────── */
+.vwp-link-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--vwp-space-2);
+  min-height: 180px;
+  padding: var(--vwp-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--vwp-radius-lg);
+  background: var(--vwp-color-surface-muted);
+  color: var(--vwp-color-text-primary);
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.vwp-link-card:hover, .vwp-link-card.is-hover { background: var(--vwp-color-surface-pressed); }
+.vwp-link-card:focus-visible, .vwp-link-card.is-focus { outline: none; box-shadow: var(--vwp-focus-ring); }
+.vwp-link-card__icon { position: absolute; top: var(--vwp-space-4); right: var(--vwp-space-4); }
+.vwp-link-card__icon svg { width: 24px; height: 24px; }
+.vwp-link-card__title { margin: 0; font: var(--vwp-type-title); }
+.vwp-link-card__desc { margin: 0; font: var(--vwp-type-body-sm); color: var(--vwp-color-text-strong-muted); }
+
+/* ─── Card do dashboard ──────────────────────────────────── */
+.vwp-kpi {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vwp-space-1);
+  padding: var(--vwp-space-4) var(--vwp-space-6) var(--vwp-space-6) var(--vwp-space-4);
+  border: var(--vwp-border-subtle);
+  border-radius: 18px;
+  color: var(--vwp-color-text-primary);
+}
+.vwp-kpi__value { font: 300 40px/48px var(--vwp-font-family-head); }
+.vwp-kpi__label { font: var(--vwp-type-body-sm); color: var(--vwp-color-text-strong-muted); }
+
+.vwp-dash-card { display: flex; flex-direction: column; gap: var(--vwp-space-3); min-width: 0; }
+.vwp-dash-card__title { margin: 0 0 var(--vwp-space-2); font: var(--vwp-type-heading-sm); color: var(--vwp-color-text-primary); }
+.vwp-dash-card__bar { display: flex; height: 48px; margin-bottom: var(--vwp-space-3); border-radius: var(--vwp-radius-md); overflow: hidden; background: var(--vwp-color-surface-subtle); }
+.vwp-dash-card__bar span { display: block; height: 100%; min-width: 4px; }
+.vwp-dash-card__link { margin-top: var(--vwp-space-2); }
+
+/* ─── Modal ──────────────────────────────────────────────── */
+.vwp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--vwp-space-4);
+  background: rgba(0, 14, 38, 0.6);
+}
+.vwp-modal {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vwp-space-6);
+  width: 100%;
+  max-width: 720px;
+  max-height: calc(100vh - 32px);
+  padding: var(--vwp-space-8);
+  border-radius: var(--vwp-radius-lg);
+  background: var(--vwp-color-surface-default);
+  box-shadow: var(--vwp-shadow-lg);
+  color: var(--vwp-color-text-body);
+  overflow-y: auto;
+}
+.vwp-modal--sm { max-width: 480px; }
+.vwp-modal__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--vwp-space-4); }
+.vwp-modal__title { margin: 0; font: var(--vwp-type-heading-md); color: var(--vwp-color-text-primary); }
+.vwp-modal__body { font: var(--vwp-type-body); }
+.vwp-modal__body p { margin: 0; }
+.vwp-modal__footer { display: flex; flex-direction: column-reverse; gap: var(--vwp-space-3); }
+@media (min-width: 768px) {
+  .vwp-modal__footer { flex-direction: row; justify-content: flex-end; align-items: center; }
+  .vwp-modal__footer .vwp-btn--tertiary { margin-right: auto; }
+}
+
+/* ─── Lista de veículos com filtros ──────────────────────── */
+.vwp-vlist { container-type: inline-size; display: flex; flex-direction: column; gap: var(--vwp-space-6); color: var(--vwp-color-text-body); }
+.vwp-vlist__top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--vwp-space-6); }
+.vwp-vlist__title { margin: 0; font: var(--vwp-type-display); color: var(--vwp-color-text-primary); }
+.vwp-vlist__filters { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--vwp-space-4); }
+.vwp-vlist__filters > :not(.vwp-view-toggle) { width: 100%; max-width: 317px; }
+.vwp-vlist__filters .vwp-view-toggle { margin-left: auto; }
+.vwp-vlist__summary { margin: 0; font: var(--vwp-type-body-sm); color: var(--vwp-color-text-strong-muted); }
+
+.vwp-vlist__head,
+.vwp-vrow {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 176px 84px 96px 44px 196px 88px;
+  align-items: center;
+  gap: var(--vwp-space-3);
+}
+.vwp-vlist__head { padding: 0 var(--vwp-space-6); font: var(--vwp-type-body-sm); color: var(--vwp-color-text-strong-muted); }
+.vwp-vlist__rows { display: flex; flex-direction: column; gap: var(--vwp-space-2); margin: 0; padding: 0; list-style: none; }
+.vwp-vrow {
+  padding: var(--vwp-space-6);
+  border: var(--vwp-border-subtle);
+  border-radius: var(--vwp-radius-md);
+  background: var(--vwp-color-surface-default);
+  transition: border-color 0.15s;
+}
+.vwp-vrow:hover { border-color: var(--vwp-color-border-default); }
+.vwp-vrow__model { margin: 0; font: 700 16px/20px var(--vwp-font-family-head); color: var(--vwp-color-text-primary); }
+.vwp-vrow__owner { margin: 0; font: var(--vwp-type-body-sm); color: var(--vwp-color-text-strong-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vwp-vrow__cell { font: var(--vwp-type-body-sm); white-space: nowrap; }
+.vwp-vrow__label { display: none; }
+.vwp-vlist__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--vwp-space-4); margin: 0; padding: 0; list-style: none; }
+.vwp-vlist__empty { padding: var(--vwp-space-10) var(--vwp-space-4); border: 1px dashed var(--vwp-color-border-default); border-radius: var(--vwp-radius-md); text-align: center; font: var(--vwp-type-body); color: var(--vwp-color-text-strong-muted); }
+
+@container (max-width: 819px) {
+  .vwp-vlist__head { display: none; }
+  .vwp-vrow { grid-template-columns: 1fr 1fr; }
+  .vwp-vrow > :first-child { grid-column: 1 / -1; }
+  .vwp-vrow__label { display: block; font: var(--vwp-type-caption); color: var(--vwp-color-text-secondary); }
+  .vwp-vlist__title { font: var(--vwp-type-heading-lg); }
+}

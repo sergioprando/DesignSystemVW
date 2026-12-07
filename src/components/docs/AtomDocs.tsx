@@ -5,7 +5,7 @@ import type { Origin } from '../../data/origin'
 
 /* ─── Moldura comum das páginas de átomo ───────────────── */
 
-function Stage({ children, dark, column }: { children: ReactNode; dark?: boolean; column?: boolean }) {
+export function Stage({ children, dark, column }: { children: ReactNode; dark?: boolean; column?: boolean }) {
   return (
     <div
       className={`flex flex-wrap items-center gap-4 px-6 py-8 ${column ? 'flex-col items-stretch' : ''}`}
@@ -20,7 +20,7 @@ function Stage({ children, dark, column }: { children: ReactNode; dark?: boolean
   )
 }
 
-function States({ items, wide }: { items: { label: string; el: ReactNode; origin?: Origin }[]; wide?: boolean }) {
+export function States({ items, wide }: { items: { label: string; el: ReactNode; origin?: Origin }[]; wide?: boolean }) {
   return (
     <div className={`grid gap-3 ${wide ? 'sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'}`}>
       {items.map((s) => (
@@ -36,10 +36,11 @@ function States({ items, wide }: { items: { label: string; el: ReactNode; origin
   )
 }
 
-type Spec = [string, string, Origin?]
-type Diff = [string, string, string]
+export type Spec = [string, string, Origin?]
+export type Diff = [string, string, string]
 
-function AtomPage({
+export function AtomPage({
+  kind = 'átomo',
   title,
   description,
   source,
@@ -49,6 +50,7 @@ function AtomPage({
   code,
   a11y,
 }: {
+  kind?: string
   title: string
   description: string
   source: string
@@ -60,7 +62,7 @@ function AtomPage({
 }) {
   return (
     <div>
-      <SectionTitle title={title} description={description} meta={<Meta>átomo</Meta>} />
+      <SectionTitle title={title} description={description} meta={<Meta>{kind}</Meta>} />
       <Callout>
         <strong>Base no portal:</strong> {source}
       </Callout>

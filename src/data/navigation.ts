@@ -86,26 +86,26 @@ export const NAV_GROUPS: NavGroup[] = [
     id: 'molecules',
     label: 'Moléculas',
     items: [
-      { id: 'mol-search', label: 'Campo de busca', status: 'soon', phase: 4 },
-      { id: 'mol-floating-select', label: 'Select com rótulo flutuante', status: 'soon', phase: 4 },
-      { id: 'mol-tabs', label: 'Grupo de abas', status: 'soon', phase: 4 },
-      { id: 'mol-breadcrumb', label: 'Breadcrumb', status: 'soon', phase: 4 },
-      { id: 'mol-view-toggle', label: 'Alternância lista/grade', status: 'soon', phase: 4 },
-      { id: 'mol-dashboard-item', label: 'Item do dashboard', status: 'soon', phase: 4 },
-      { id: 'mol-load-more', label: 'Carregar mais', status: 'soon', phase: 4 },
+      { id: 'mol-search', label: 'Campo de busca', status: 'ready', phase: 4 },
+      { id: 'mol-floating-select', label: 'Select com rótulo flutuante', status: 'ready', phase: 4 },
+      { id: 'mol-tabs', label: 'Grupo de abas', status: 'ready', phase: 4 },
+      { id: 'mol-breadcrumb', label: 'Breadcrumb', status: 'ready', phase: 4 },
+      { id: 'mol-view-toggle', label: 'Alternância lista/grade', status: 'ready', phase: 4 },
+      { id: 'mol-dashboard-item', label: 'Item do dashboard', status: 'ready', phase: 4 },
+      { id: 'mol-load-more', label: 'Carregar mais', status: 'ready', phase: 4 },
     ],
   },
   {
     id: 'organisms',
     label: 'Organismos',
     items: [
-      { id: 'org-header', label: 'Header', status: 'soon', phase: 4 },
-      { id: 'org-side-menu', label: 'Menu lateral', status: 'soon', phase: 4 },
-      { id: 'org-vehicle-card', label: 'Card de veículo', status: 'soon', phase: 4 },
-      { id: 'org-link-card', label: 'Card de link útil', status: 'soon', phase: 4 },
-      { id: 'org-dashboard-card', label: 'Card do dashboard', status: 'soon', phase: 4 },
-      { id: 'org-modal', label: 'Modal', status: 'soon', phase: 4 },
-      { id: 'org-vehicle-list', label: 'Lista de veículos com filtros', status: 'soon', phase: 4 },
+      { id: 'org-header', label: 'Header', status: 'ready', phase: 4 },
+      { id: 'org-side-menu', label: 'Menu lateral', status: 'ready', phase: 4 },
+      { id: 'org-vehicle-card', label: 'Card de veículo', status: 'ready', phase: 4 },
+      { id: 'org-link-card', label: 'Card de link útil', status: 'ready', phase: 4 },
+      { id: 'org-dashboard-card', label: 'Card do dashboard', status: 'ready', phase: 4 },
+      { id: 'org-modal', label: 'Modal', status: 'ready', phase: 4 },
+      { id: 'org-vehicle-list', label: 'Lista de veículos com filtros', status: 'ready', phase: 4 },
     ],
   },
   {
@@ -130,4 +130,4 @@ export const PHASES = [
   { n: 5, name: 'Templates e entrega', what: '3 telas, exportação de tokens e guia de migração' },
 ]
 
-export const CURRENT_PHASE = 3
+export const CURRENT_PHASE = 4
