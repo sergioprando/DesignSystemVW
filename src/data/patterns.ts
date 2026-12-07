@@ -30,3 +30,6 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
   { model: 'Amarok', owner: 'João Pedro Ramos', chassis: 'WV1ZZZ00000000009', invoiced: '26/11/2026', delivery: '12/12/2026', dn: '518', status: 'Agendamento confirmado', tone: 'scheduled', step: 'entrega' },
   { model: 'T-Cross', owner: 'Larissa Teixeira Pinto', chassis: '9BWZZZ00000000010', invoiced: '25/11/2026', delivery: 'Não agendada', dn: '473', status: 'Preenchimento pendente', tone: 'attention', step: 'agendamento' },
 ]
+
+/** Categorias de exemplo do Menu global (no Figma são "Categoria 1…35"). */
+export const GLOBAL_CATEGORIES = Array.from({ length: 35 }, (_, i) => `Categoria ${i + 1}`)

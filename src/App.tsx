@@ -8,7 +8,7 @@ import { Grid, Sizes, Spacing } from './components/tokens/Layout'
 import { Borders, Radius, Shadows } from './components/tokens/Effects'
 import { Icons, Logo } from './components/tokens/Brand'
 import { AtomBadge, AtomButton, AtomCheckbox, AtomChipCode, AtomChipStatus, AtomDivider, AtomIconButton, AtomInput, AtomLink, AtomRadio, AtomSelect, AtomTab } from './components/docs/AtomDocs'
-import { MolBreadcrumb, MolDashboardItem, MolFloatingSelect, MolLoadMore, MolSearch, MolTabs, MolViewToggle, OrgDashboardCard, OrgHeader, OrgLinkCard, OrgModal, OrgSideMenu, OrgVehicleCard, OrgVehicleList } from './components/docs/PatternDocs'
+import { MolBreadcrumb, MolDashboardItem, MolFloatingSelect, MolLoadMore, MolSearch, MolTabs, MolViewToggle, OrgDashboardCard, OrgGlobalMenu, OrgHeader, OrgLinkCard, OrgModal, OrgSideMenu, OrgVehicleCard, OrgVehicleList } from './components/docs/PatternDocs'
 import { TplDetails, TplHome, TplList } from './components/docs/Templates'
 import { ExportTokens, MigrationGuide } from './components/docs/Delivery'
 import { Callout, SectionTitle } from './components/ui/Doc'
@@ -49,6 +49,7 @@ const SECTIONS: Record<string, ComponentType> = {
   'mol-load-more': MolLoadMore,
   'org-header': OrgHeader,
   'org-side-menu': OrgSideMenu,
+  'org-global-menu': OrgGlobalMenu,
   'org-vehicle-card': OrgVehicleCard,
   'org-link-card': OrgLinkCard,
   'org-dashboard-card': OrgDashboardCard,

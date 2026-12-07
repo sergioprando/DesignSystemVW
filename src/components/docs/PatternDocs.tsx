@@ -4,6 +4,7 @@ import {
   Breadcrumb,
   DashboardCard,
   DashboardItem,
+  GlobalMenu,
   Header,
   KpiCard,
   LinkCard,
@@ -559,6 +560,60 @@ export function OrgVehicleList() {
       <SubTitle>Exemplo (interativo)</SubTitle>
       <div className="py-8" style={{ borderTop: 'var(--vwp-border-subtle)', borderBottom: 'var(--vwp-border-subtle)' }}>
         <VehicleList />
+      </div>
+    </AtomPage>
+  )
+}
+
+export function OrgGlobalMenu() {
+  return (
+    <AtomPage
+      kind={ORG}
+      title="Menu global (proposta)"
+      description="Proposta de navegação que junta header e menu numa barra só: nome do portal, saudação, agenda, perfil e sair, e um painel com acesso rápido às quatro áreas e todas as categorias com busca. Substitui o menu lateral em tela cheia."
+      source="Figma do protótipo, componente Menu Horizontal (página Compenentes, nó 21-1804), com três estados: barra azul, barra branca com saudação e menu aberto. Não existe no portal de hoje."
+      specs={[
+        ['Barra', '52px de altura, linha inferior 2px #001E50', 'proposto'],
+        ['Variante azul', 'fundo #001E50, ícones e texto brancos', 'proposto'],
+        ['Nome do portal', 'VWHead 22px light, caixa alta', 'proposto'],
+        ['Saudação', 'body 16px, some abaixo de 900px', 'proposto'],
+        ['Logo grande', '72px sobre a linha, a 71% da largura (centro no celular)', 'proposto'],
+        ['Ícones', 'menu/close, calendar, agent, logout, search: todos já do sistema', 'consolidado'],
+        ['Acesso rápido', 'body.lg 20px, divisor vertical 2px #001E50', 'proposto'],
+        ['Categorias', 'body.lg 20px, 7 por coluna, busca filtra na hora', 'proposto'],
+        ['Busca', 'pílula de 28px, borda #6A767D', 'proposto'],
+      ]}
+      diffs={[
+        ['Navegação', 'menu em tela cheia com 4 links', 'Painel sob a barra com acesso rápido + todas as categorias'],
+        ['Sair', 'escondido no menu do avatar', 'Ícone sempre visível na barra'],
+        ['Encontrar uma área', 'rolar e procurar', 'Busca de categoria com contador'],
+      ]}
+      a11y={[
+        'O botão de menu tem aria-expanded e aria-controls; troca o rótulo entre "Abrir menu" e "Fechar menu".',
+        'Esc fecha o painel. O painel é um <nav aria-label="Menu global">.',
+        'O contador de categorias fica em aria-live e anuncia o resultado da busca.',
+        'O logo grande é decorativo; o link da marca tem rótulo próprio.',
+      ]}
+      code={`<GlobalMenu variant="light" user="Sergio" current="DEF" />`}
+    >
+      <SubTitle>Estados</SubTitle>
+      <div className="vwp-frame flex flex-col gap-16" style={{ background: 'var(--vwp-color-surface-muted)', padding: '24px 24px 56px', borderRadius: 'var(--vwp-radius-md)' }}>
+        <div>
+          <p className="mb-2" style={{ font: 'var(--vwp-type-caption)', color: 'var(--vwp-color-text-strong-muted)' }}>1 · Barra azul (fechado, sem sessão)</p>
+          <GlobalMenu variant="dark" />
+        </div>
+        <div>
+          <p className="mb-2" style={{ font: 'var(--vwp-type-caption)', color: 'var(--vwp-color-text-strong-muted)' }}>2 · Barra branca com saudação</p>
+          <GlobalMenu user="Sergio" />
+        </div>
+        <div>
+          <p className="mb-2" style={{ font: 'var(--vwp-type-caption)', color: 'var(--vwp-color-text-strong-muted)' }}>3 · Menu aberto (busque uma categoria, por exemplo "2")</p>
+          <GlobalMenu user="Sergio" open current="Veículos para entrega" />
+        </div>
+      </div>
+      <SubTitle>Exemplo (interativo)</SubTitle>
+      <div className="vwp-frame" style={{ border: 'var(--vwp-border-subtle)', borderRadius: 'var(--vwp-radius-md)', paddingBottom: 48 }}>
+        <GlobalMenu user="Sergio" current="Veículos para entrega" />
       </div>
     </AtomPage>
   )

@@ -101,6 +101,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'org-header', label: 'Header', status: 'ready', phase: 4 },
       { id: 'org-side-menu', label: 'Menu lateral', status: 'ready', phase: 4 },
+      { id: 'org-global-menu', label: 'Menu global (proposta)', status: 'ready', phase: 4 },
       { id: 'org-vehicle-card', label: 'Card de veículo', status: 'ready', phase: 4 },
       { id: 'org-link-card', label: 'Card de link útil', status: 'ready', phase: 4 },
       { id: 'org-dashboard-card', label: 'Card do dashboard', status: 'ready', phase: 4 },

@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Button, Choice, CodeChip, Icon, IconButton, Link, Select, StatusChip, Tab, VWLogo } from '../atoms/Atoms'
-import { DASH_COLORS, MENU_LINKS, SAMPLE_VEHICLES, type Vehicle } from '../../data/patterns'
+import { DASH_COLORS, GLOBAL_CATEGORIES, MENU_LINKS, SAMPLE_VEHICLES, type Vehicle } from '../../data/patterns'
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ')
 
@@ -587,5 +587,103 @@ export function VehicleList({ pageSize = 4 }: { pageSize?: number }) {
 
       {rows.length > 0 && <LoadMore shown={visible.length} total={rows.length} loading={loading} onClick={more} />}
     </section>
+  )
+}
+
+/* ─── Menu global (proposta) ─────────────────────────────── */
+
+export type GlobalMenuVariant = 'dark' | 'light'
+
+/** Barra horizontal com acesso rápido e todas as categorias (proposta do Figma "Menu Horizontal"). */
+export function GlobalMenu({
+  variant = 'light',
+  user,
+  open: openProp,
+  onOpenChange,
+  current,
+  categories = GLOBAL_CATEGORIES,
+}: {
+  variant?: GlobalMenuVariant
+  user?: string
+  open?: boolean
+  onOpenChange?: (o: boolean) => void
+  current?: string
+  categories?: string[]
+}) {
+  const [inner, setInner] = useState(false)
+  const open = openProp ?? inner
+  const setOpen = (o: boolean) => {
+    setInner(o)
+    onOpenChange?.(o)
+  }
+  const [q, setQ] = useState('')
+  const panelId = useId()
+  const shown = categories.filter((c) => c.toLowerCase().includes(q.trim().toLowerCase()))
+  const dark = variant === 'dark' && !open
+  return (
+    <div className={cx('vwp-gmenu', dark && 'vwp-gmenu--dark')} onKeyDown={(e) => e.key === 'Escape' && open && setOpen(false)}>
+      <header className="vwp-gmenu__bar">
+        <IconButton icon={open ? 'close' : 'menu'} label={open ? 'Fechar menu' : 'Abrir menu'} ghost aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)} />
+        <a className="vwp-gmenu__brand" href="#" onClick={(e) => e.preventDefault()} aria-label="Portal VW, página inicial">
+          <VWLogo size={24} title="" />
+          <span className="vwp-gmenu__name" aria-hidden>
+            Portal VW
+          </span>
+        </a>
+        {!dark && user && <span className="vwp-gmenu__greet">Seja bem-vindo, {user}</span>}
+        {!dark && (
+          <div className="vwp-gmenu__actions">
+            <IconButton icon="calendar" label="Agenda" ghost />
+            <IconButton icon="agent" label="Perfil" ghost />
+            <IconButton icon="logout" label="Sair" ghost />
+          </div>
+        )}
+        <span className="vwp-gmenu__badge" aria-hidden>
+          <VWLogo size={72} title="" />
+        </span>
+      </header>
+      {open && (
+        <nav id={panelId} className="vwp-gmenu__panel" aria-label="Menu global">
+          <div className="vwp-gmenu__quick">
+            <p className="vwp-gmenu__label">Acesso rápido</p>
+            <ul>
+              {MENU_LINKS.map((l) => (
+                <li key={l}>
+                  <a href="#" onClick={(e) => e.preventDefault()} aria-current={l === current ? 'page' : undefined}>
+                    {l}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="vwp-gmenu__all">
+            <div className="vwp-gmenu__all-head">
+              <p className="vwp-gmenu__label">Todas as categorias</p>
+              <label className="vwp-gmenu__search">
+                <Icon name="search" size={14} />
+                <input placeholder="Buscar categoria" aria-label="Buscar categoria" value={q} onChange={(e) => setQ(e.target.value)} />
+                {q && (
+                  <button type="button" className="vwp-search__clear" style={{ position: 'static', transform: 'none', width: 20, height: 20 }} aria-label="Limpar busca" onClick={() => setQ('')}>
+                    <Icon name="clear" size={14} />
+                  </button>
+                )}
+              </label>
+            </div>
+            <ul className="vwp-gmenu__cats">
+              {shown.map((c) => (
+                <li key={c}>
+                  <a href="#" onClick={(e) => e.preventDefault()}>
+                    {c}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="vwp-gmenu__count" aria-live="polite">
+              {q ? `${shown.length} de ${categories.length} categorias` : `${categories.length} categorias`}
+            </p>
+          </div>
+        </nav>
+      )}
+    </div>
   )
 }
