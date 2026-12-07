@@ -112,9 +112,17 @@ export const NAV_GROUPS: NavGroup[] = [
     id: 'templates',
     label: 'Templates',
     items: [
-      { id: 'tpl-home', label: 'Home', status: 'soon', phase: 5 },
-      { id: 'tpl-list', label: 'Veículos para entrega', status: 'soon', phase: 5 },
-      { id: 'tpl-details', label: 'Detalhes de entrega', status: 'soon', phase: 5 },
+      { id: 'tpl-home', label: 'Home', status: 'ready', phase: 5 },
+      { id: 'tpl-list', label: 'Veículos para entrega', status: 'ready', phase: 5 },
+      { id: 'tpl-details', label: 'Detalhes de entrega', status: 'ready', phase: 5 },
+    ],
+  },
+  {
+    id: 'delivery',
+    label: 'Entrega',
+    items: [
+      { id: 'export', label: 'Exportar tokens', status: 'ready', phase: 5 },
+      { id: 'migration', label: 'Guia de migração', status: 'ready', phase: 5 },
     ],
   },
 ]
@@ -130,4 +138,4 @@ export const PHASES = [
   { n: 5, name: 'Templates e entrega', what: '3 telas, exportação de tokens e guia de migração' },
 ]
 
-export const CURRENT_PHASE = 4
+export const CURRENT_PHASE = 5

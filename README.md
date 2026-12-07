@@ -29,8 +29,14 @@ computados de 6 telas do portal a 1536 px. Cada valor é marcado como
 ## Andamento
 
 - [x] Fase 0 — Estrutura
-- [x] Fase 1 — Fundamentos (em revisão)
-- [ ] Fase 2 — Captura de lacunas (hover, foco, erro, mobile, ícones, logo)
-- [ ] Fase 3 — Átomos
-- [ ] Fase 4 — Moléculas e organismos
-- [ ] Fase 5 — Templates e entrega
+- [x] Fase 1 — Fundamentos
+- [x] Fase 2 — Captura de lacunas (grid, estados, ícones, logo)
+- [x] Fase 3 — Átomos (12)
+- [x] Fase 4 — Moléculas (7) e organismos (7)
+- [x] Fase 5 — Templates (Home, Veículos para entrega, Detalhes), exportação de tokens e guia de migração
+
+## Exportar tokens
+
+Página "Exportar tokens" na documentação: CSS, W3C Design Tokens (Figma / Tokens
+Studio), JSON simples e tema do Tailwind 4, todos gerados a partir de
+`src/styles/tokens.css` (`src/lib/tokens.ts`).

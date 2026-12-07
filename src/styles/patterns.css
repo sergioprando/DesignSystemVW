@@ -320,3 +320,79 @@
   .vwp-vrow__label { display: block; font: var(--vwp-type-caption); color: var(--vwp-color-text-secondary); }
   .vwp-vlist__title { font: var(--vwp-type-heading-lg); }
 }
+
+/* ═══ TEMPLATES ═══════════════════════════════════════════ */
+.vwp-page { background: var(--vwp-color-surface-default); color: var(--vwp-color-text-body); font: var(--vwp-type-body); }
+.vwp-page__main { padding-top: var(--vwp-space-6); padding-bottom: var(--vwp-space-16); }
+.vwp-page__section { margin-top: var(--vwp-space-16); }
+.vwp-page__section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--vwp-space-4); margin-bottom: var(--vwp-space-6); }
+.vwp-page__h1 { margin: 0; font: var(--vwp-type-heading-lg); color: var(--vwp-color-text-primary); }
+.vwp-page__h2 { margin: 0; font: var(--vwp-type-heading-md); color: var(--vwp-color-text-primary); }
+.vwp-page__h3 { margin: 0; font: var(--vwp-type-heading-sm); color: var(--vwp-color-text-primary); }
+
+/* Container de template: responde à largura da moldura, não da janela */
+.vwp-frame { container-type: inline-size; }
+
+/* ─── Carrossel (Home) ───────────────────────────────────── */
+.vwp-carousel__track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vwp-space-4); }
+.vwp-carousel__nav { display: flex; align-items: center; justify-content: center; gap: var(--vwp-space-4); margin-top: var(--vwp-space-8); }
+.vwp-carousel__dots { display: flex; gap: var(--vwp-space-2); margin: 0; padding: 0; list-style: none; }
+.vwp-carousel__dots button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: var(--vwp-radius-full); background: var(--vwp-color-border-default); cursor: pointer; transition: width 0.15s; }
+.vwp-carousel__dots button[aria-current='true'] { width: 24px; background: var(--vwp-color-interactive-brand); }
+.vwp-carousel__dots button:focus-visible { outline: none; box-shadow: var(--vwp-focus-ring); }
+.vwp-links-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--vwp-space-4); }
+.vwp-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--vwp-space-4); }
+.vwp-dash-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vwp-space-8); margin-top: var(--vwp-space-10); }
+.vwp-filter-row { display: flex; flex-wrap: wrap; gap: var(--vwp-space-4); margin-bottom: var(--vwp-space-6); }
+.vwp-filter-row > * { width: 100%; max-width: 317px; }
+
+/* ─── Detalhes de entrega ────────────────────────────────── */
+.vwp-panel { box-sizing: border-box; padding: var(--vwp-space-10); border: 1px solid var(--vwp-color-border-default); border-radius: var(--vwp-radius-md); background: var(--vwp-color-surface-default); }
+.vwp-panel__title { margin: 0 0 var(--vwp-space-6); font: var(--vwp-type-title); color: var(--vwp-color-text-primary); }
+.vwp-vehicle-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--vwp-space-10); align-items: center; }
+.vwp-vehicle-hero__model { margin: 0; font: 700 48px/56px var(--vwp-font-family-head); color: var(--vwp-color-text-primary); }
+.vwp-vehicle-hero__version { margin: var(--vwp-space-1) 0 var(--vwp-space-8); font: var(--vwp-type-body-lg); font-family: var(--vwp-font-family-head); font-weight: 300; color: var(--vwp-color-text-strong-muted); }
+.vwp-vehicle-hero__img { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--vwp-space-3); min-height: 240px; border-radius: var(--vwp-radius-md); background: var(--vwp-color-surface-muted); color: var(--vwp-color-text-secondary); }
+.vwp-vehicle-hero__img small { font: var(--vwp-type-caption); }
+.vwp-dl { display: grid; grid-template-columns: auto 1fr; gap: var(--vwp-space-3) var(--vwp-space-6); margin: 0; }
+.vwp-dl dt { font: 700 16px/24px var(--vwp-font-family-text); color: var(--vwp-color-text-primary); }
+.vwp-dl dd { margin: 0; text-align: right; font: var(--vwp-type-body); }
+.vwp-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vwp-space-4); margin-top: var(--vwp-space-4); }
+.vwp-panel--compact { padding: var(--vwp-space-6); }
+.vwp-panel--compact .vwp-panel__title { margin-bottom: var(--vwp-space-3); }
+.vwp-action-link { display: inline-flex; align-items: center; gap: var(--vwp-space-2); }
+.vwp-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vwp-space-4) var(--vwp-space-8); }
+.vwp-fields dt { font: 700 14px/20px var(--vwp-font-family-text); color: var(--vwp-color-text-strong-muted); }
+.vwp-fields dd { margin: var(--vwp-space-1) 0 0; font: var(--vwp-type-body-lg); color: var(--vwp-color-text-primary); }
+
+/* Etapas da entrega (stepper) */
+.vwp-steps { margin: 0; padding: 0; list-style: none; }
+.vwp-step { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: var(--vwp-space-6); padding-bottom: var(--vwp-space-10); }
+.vwp-step::before { content: ''; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--vwp-color-border-subtle); }
+.vwp-step:last-child::before { display: none; }
+.vwp-step__icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 2px solid var(--vwp-color-border-default); border-radius: var(--vwp-radius-full); background: var(--vwp-color-surface-default); color: var(--vwp-color-text-secondary); font: 700 16px/1 var(--vwp-font-family-text); }
+.vwp-step.is-current .vwp-step__icon { border-color: var(--vwp-color-interactive-brand); background: var(--vwp-color-interactive-brand); color: var(--vwp-white); }
+.vwp-step.is-done .vwp-step__icon { border-color: var(--vwp-color-status-done-bg); background: var(--vwp-color-status-done-bg); color: var(--vwp-white); }
+.vwp-step__title { margin: 6px 0 var(--vwp-space-1); font: var(--vwp-type-heading-sm); color: var(--vwp-color-text-primary); }
+.vwp-step.is-locked .vwp-step__title { color: var(--vwp-color-text-secondary); }
+.vwp-step__hint { margin: 0; font: var(--vwp-type-body-sm); color: var(--vwp-color-text-strong-muted); }
+.vwp-step__tasks { display: flex; flex-direction: column; gap: var(--vwp-space-2); margin: var(--vwp-space-4) 0 0; padding: 0; list-style: none; }
+.vwp-task { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vwp-space-3); padding: var(--vwp-space-4) var(--vwp-space-6); border: var(--vwp-border-subtle); border-radius: var(--vwp-radius-md); }
+.vwp-task__name { font: var(--vwp-type-body); color: var(--vwp-color-text-primary); }
+.vwp-step__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vwp-space-6); margin-top: var(--vwp-space-6); }
+
+@container (max-width: 900px) {
+  .vwp-carousel__track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vwp-links-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vwp-dash-grid { grid-template-columns: 1fr; }
+  .vwp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vwp-vehicle-hero { grid-template-columns: 1fr; }
+  .vwp-fields { grid-template-columns: 1fr 1fr; }
+}
+@container (max-width: 600px) {
+  .vwp-carousel__track { grid-template-columns: 1fr; }
+  .vwp-links-grid { grid-template-columns: 1fr 1fr; }
+  .vwp-two-col, .vwp-fields { grid-template-columns: 1fr; }
+  .vwp-panel { padding: var(--vwp-space-6); }
+  .vwp-vehicle-hero__model { font: var(--vwp-type-heading-lg); font-weight: 700; }
+}
